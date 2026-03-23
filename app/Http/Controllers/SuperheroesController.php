@@ -23,7 +23,8 @@ class SuperheroesController extends Controller
      */
     public function create()
     {
-        return view('superheroes.create');
+        $universes = Universe::all();
+        return view('superheroes.create', compact('universes'));
     }
 
     /**
@@ -31,6 +32,8 @@ class SuperheroesController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request);
+
         Superheroes::create([
             'name' => $request -> name,
             'real_name' => $request -> real_name,
@@ -47,7 +50,8 @@ class SuperheroesController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $superheroes = Superheroes::findOrFail($id);
+        return view('superheroes.show', compact('superheroes'));
     }
 
     /**
@@ -55,7 +59,9 @@ class SuperheroesController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $superheroes = Superheroes::findOrFail($id);
+        $universes = Universe::all();
+        return view('superheroes.edit', compact('superheroes', 'universes'));
     }
 
     /**
@@ -63,7 +69,17 @@ class SuperheroesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $superheroes = Superheroes::findOrFail($id); 
+
+        $superheroes -> update([
+            'name' => $request -> name,
+            'real_name' => $request -> real_name,
+            'gender' => $request -> gender,
+            'universe_id' => $request -> universe_id
+        ]);
+
+        return redirect() -> route('superheroes.index', $superheroes -> id);
+
     }
 
     /**
@@ -71,6 +87,17 @@ class SuperheroesController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $superheroes = Superheroes::findOrFail($id);
+
+        $superheroes = Superheroes::where('universe_id', $superheroes -> universe_id) ->delete();
+/*
+        foreach ($superheroes as $superhero) {
+            $superhero -> delete();
+        }
+*/
+
+        $superheroes -> delete();
+
+        return redirect() -> route('superheroes.index');
     }
 }

@@ -6,7 +6,12 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 <body>
-    <h1>Universes</h1>
+    <h1>all Universes</h1>
+
+    <br>
+    <a href="{{ route('universes.create') }}">Create Universe</a>
+    <br><br>
+
     <table>
         <thead>
             <tr>
@@ -22,7 +27,9 @@
                     <td>{{ $universe->id }}</td>
                     <td>{{ $universe->name }}</td>
                     <td>{{ $universe->company }}</td>
-                    <td>{{ $universe->age }}</td>
+                    <td>
+                        <a href="{{ route('universes.show', $universe->id) }}">view</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

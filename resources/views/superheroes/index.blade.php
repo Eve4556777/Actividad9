@@ -6,7 +6,10 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 <body>
-    <h1>Superheroes</h1>
+    <h1>all Superheroes</h1>
+
+    <a href="{{ route('superheroes.create') }}">Create Superhero</a>
+
     <table>
         <thead>
             <tr>
@@ -25,6 +28,9 @@
                     <td>{{ $superhero->real_name }}</td>
                     <td>{{ $superhero->gender }}</td>
                     <td>{{ $superhero->universe_id }}</td>
+                    <td>
+                        <a href="{{ route('superheroes.show', $superhero->id) }}">view</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

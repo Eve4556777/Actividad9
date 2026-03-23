@@ -6,11 +6,11 @@
     <title>{{ config('app.name', 'Laravel') }}</title>
 </head>
 <body>
-    <h1>Create a New Superhero</h1>
+    <h1>Create Superhero</h1>
     <form action="{{ route('superheroes.store') }}" method="POST">
         @csrf
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required><br><br>
+        <label for="name">Name *</label>
+        <input type="text" name="name" required><br><br>
 
         <label for="real_name">Real Name:</label>
         <input type="text" id="real_name" name="real_name" required><br><br>
@@ -21,7 +21,12 @@
             <option value="female">Female</option></select><br><br>
 
         <label for="universe_id">Universe ID:</label>
-        <input type="number" id="universe_id" name="universe_id" required><br><br>
+        <select id="universe_id" name="universe_id" required>
+            
+        @foreach ($universes as $universe)
+            <option value="{{ $universe->id }}">{{ $universe->name }}</option>
+        @endforeach
+        </select><br><br>
 
         <input type="submit" value="Create Superhero">
     </form>
